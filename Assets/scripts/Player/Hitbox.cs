@@ -5,10 +5,14 @@ using UnityEngine;
 public class Hitbox : MonoBehaviour
 {
 
+    public Vector3 PoolSpot = new Vector3(-250, -250, -250);
+
     public float Damage = 5f;
 
     public float LifeTime = 0.25f;
 
+    public bool DoDestroy=true;
+    public bool DoObjectPool=false;
     
 
 
@@ -38,6 +42,21 @@ public class Hitbox : MonoBehaviour
 
     }
 
+
+    public void OnEnable()
+    {
+        if (ObjToDestroy == null)
+        {
+
+            ObjToDestroy = gameObject;
+
+        }
+
+
+        StartCoroutine(DestoryAfterTime());
+
+    }
+
     // Update is called once per frame
     void Update()
     {
@@ -51,9 +70,17 @@ public class Hitbox : MonoBehaviour
     {
         yield return new WaitForSeconds(LifeTime);
 
-        Destroy(ObjToDestroy);
+        if (DoDestroy)
+        {
+            Destroy(ObjToDestroy);
+        }
 
-
+        else if (DoObjectPool) { 
+        
+            ObjToDestroy.transform.position = PoolSpot;
+            ObjToDestroy.SetActive(false);
+        
+        }
 
     }
 
@@ -87,10 +114,18 @@ public class Hitbox : MonoBehaviour
 
 
 
-            if (DestroyOnHit) { 
+            if (DestroyOnHit && DoDestroy) { 
             
                 Destroy(ObjToDestroy);
             
+            }
+
+            else if (DestroyOnHit && DoObjectPool)
+            {
+
+                ObjToDestroy.transform.position = PoolSpot;
+                ObjToDestroy.SetActive(false);
+
             }
 
         }
@@ -136,10 +171,18 @@ public class Hitbox : MonoBehaviour
 
 
 
-            if (DestroyOnHit)
+            if (DestroyOnHit && DoDestroy)
             {
 
                 Destroy(ObjToDestroy);
+
+            }
+
+            else if (DestroyOnHit && DoObjectPool)
+            {
+
+                ObjToDestroy.transform.position = PoolSpot;
+                ObjToDestroy.SetActive(false);
 
             }
 

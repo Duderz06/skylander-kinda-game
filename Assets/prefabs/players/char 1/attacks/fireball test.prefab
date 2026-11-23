@@ -127,14 +127,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c52a29d5bb5a7da46a44d18cc27ea7c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hitbox
+  PoolSpot: {x: -250, y: -250, z: -250}
   Damage: 5
   LifeTime: 0.5
+  DoDestroy: 0
+  DoObjectPool: 1
   DestroyOnHit: 0
   ObjToDestroy: {fileID: 0}
   InflictDOT: 1
   DOTDamage: 0.5
   DOTTime: 1
   LifeSteal: 0
+  Stay: 0
 --- !u!114 &1500762172712702279
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -450,7 +450,7 @@ public class UpgradePickerHandler : MonoBehaviour
         PlayerStuffTracker.ChoseTopPath1 = UH.ChoseTopPath1;
         PlayerStuffTracker.ChoseTopPath2 = UH.ChoseTopPath2;
 
-
+        UH.UpdateUpgrades();
         UH.UpgradePickerMenu.SetActive(false);
     
     }

@@ -127,9 +127,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hitbox
   Damage: 7
   LifeTime: 0.1
+  DoDestroy: 1
   DestroyOnHit: 0
   ObjToDestroy: {fileID: 0}
   InflictDOT: 0
   DOTDamage: 2
   DOTTime: 5
   LifeSteal: 0
+  Stay: 0

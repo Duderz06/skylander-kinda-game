@@ -78,6 +78,21 @@ public class UpgradeHandler : MonoBehaviour
 
     }
 
+
+    public void UpdateUpgrades() { 
+    
+        GameObject obj = FindAnyObjectByType<AttackHandler>().gameObject;
+
+        AttacksChar1ObjPool a = obj.GetComponent<AttacksChar1ObjPool>();
+
+        if (a != null) { 
+        
+            a.UpdateUpgrades();
+        
+        }
+    
+    }
+
     public void UpdateXpBar()
     {
 

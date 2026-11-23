@@ -52,10 +52,11 @@ MonoBehaviour:
   - 1
   - 5
   - 10
+  XPOrbSpawnPoint: {fileID: 0}
   ShouldSpawnPlayer: 1
   PlayerSpawnSpot: {fileID: 0}
   Characters:
-  - {fileID: 4197428318613780556, guid: 2a086b97da5b85f4982425e3ceb82fba, type: 3}
+  - {fileID: 4197428318613780556, guid: 3c07bab7dc998874db0e2e267cba2e12, type: 3}
   - {fileID: 7250263096265677203, guid: daea64706c9e6bb46a21827452014fb9, type: 3}
   - {fileID: 2663840923323472658, guid: 8f1979fcbfc2031419cc53b8090c7e03, type: 3}
   - {fileID: 0}
