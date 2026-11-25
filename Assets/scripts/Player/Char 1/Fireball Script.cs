@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class FireballScript : MonoBehaviour
@@ -11,14 +12,23 @@ public class FireballScript : MonoBehaviour
     public void Start()
     {
 
+        StartCoroutine(UpdateDirection());
+    }
+
+    public void OnEnable()
+    {
+        StartCoroutine(UpdateDirection());
+    }
+
+    public IEnumerator UpdateDirection() {
+
+
+        yield return null;
         rb = GetComponent<Rigidbody>();
 
         rb.linearVelocity = transform.forward * ForwardSpeed;
 
+
     }
-
-    
-
-
 
 }

@@ -302,6 +302,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttacksChar1ObjPool
   SpotToHoldPools: {x: -250, y: -250, z: -250}
+  DidFinalUpgrade1: 0
+  DidFinalUpgrade2: 0
+  DidUltimateUpgrade: 0
   BiteSpot: {fileID: 3533520693473253921}
   BiteProjectionSpot: {fileID: 2445346484562800037}
   BitePrefab: {fileID: 4100145471413215869, guid: 8b6dd3ab3d4b31a41a9fe22c128ace42, type: 3}
@@ -309,6 +312,10 @@ MonoBehaviour:
   BitePoolIndex: 0
   BitesToPool: 2
   MainAttackDownTime: 0.5
+  DidMainUpgrade1: 0
+  DidMainUpgrade2: 0
+  DidMainUpgrade3: 0
+  DidMainUpgrade4: 0
   MainUpgrade1DamageIncrease: 3
   MainUpgrade1SizeIncrease: 1
   MainUpgrade2DamageIncrease: 2
@@ -330,6 +337,10 @@ MonoBehaviour:
   SmallFirePool: []
   SmallFirePoolIndex: 0
   SmallFiresToPool: 8
+  DidSecondaryUpgrade1: 0
+  DidSecondaryUpgrade2: 0
+  DidSecondaryUpgrade3: 0
+  DidSecondaryUpgrade4: 0
   SecondaryUpgrade1DamageIncrease: 3
   SecondaryUpgrade2SizeIncrease: 0.25
   SecondaryUpgrade2DamageIncrease: 2

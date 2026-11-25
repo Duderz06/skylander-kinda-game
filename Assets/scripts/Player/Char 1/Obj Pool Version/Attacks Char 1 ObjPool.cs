@@ -253,7 +253,7 @@ public class AttacksChar1ObjPool : AttackParent
         }
 
 
-        if (Upgrades.MainUpgrade4)
+        if (Upgrades.MainUpgrade4 && !DidMainUpgrade4)
         {
             DidMainUpgrade4 = true;
 
@@ -270,6 +270,151 @@ public class AttacksChar1ObjPool : AttackParent
             }
 
         }
+
+
+
+
+        if (Upgrades.SecondaryUpgrade1 && !DidSecondaryUpgrade1) {
+            DidSecondaryUpgrade1 = true;
+
+            foreach (var obj in FireBreathPool) {
+
+                Hitbox FireScript = obj.GetComponent<Hitbox>();
+
+                FireScript.Damage += SecondaryUpgrade1DamageIncrease;
+
+               // BigFireBall = Instantiate(FireballBigPrefab, FireSpot.position, FireSpot.rotation);
+
+               
+
+
+            }
+        
+        
+        }
+
+
+
+        if (Upgrades.SecondaryUpgrade2 && !DidSecondaryUpgrade2)
+        {
+            DidSecondaryUpgrade2 = true;
+
+
+            foreach (var obj in FireBreathPool)
+            {
+
+                Hitbox FireScript = obj.GetComponent<Hitbox>();
+
+                
+
+                FireScript.Damage += SecondaryUpgrade2DamageIncrease;
+
+                Vector3 BaseSize = obj.transform.localScale;
+
+                Vector3 NewSize = new Vector3(BaseSize.x + SecondaryUpgrade2SizeIncrease, BaseSize.y + SecondaryUpgrade2SizeIncrease, BaseSize.z + SecondaryUpgrade2SizeIncrease);
+
+                obj.transform.localScale = NewSize;
+
+
+                
+
+
+
+            }
+
+
+        }
+
+        if (Upgrades.SecondaryUpgrade3 && !DidSecondaryUpgrade3)
+        {
+            DidSecondaryUpgrade3 = true;
+
+
+            foreach (var obj in SmallFirePool)
+            {
+
+                obj.transform.localScale *= SecondaryUpgrade3SizeChange;
+
+
+
+
+            }
+
+
+        }
+
+
+
+
+        if (Upgrades.SecondaryUpgrade4 && !DidSecondaryUpgrade4)
+        {
+            DidSecondaryUpgrade4 = true;
+
+
+            foreach (var obj in FireBreathPool)
+            {
+
+                Hitbox FireScript = obj.GetComponent<Hitbox>();
+
+                FireScript.Damage += SecondaryUpgrade4DamageIncrease;
+
+                Vector3 BaseSize = obj.transform.localScale;
+
+                Vector3 NewSize = new Vector3(BaseSize.x + SecondaryUpgrade4SizeIncrease, BaseSize.y + SecondaryUpgrade4SizeIncrease, BaseSize.z + SecondaryUpgrade4SizeIncrease);
+
+                obj.transform.localScale = NewSize;
+
+
+            }
+
+
+           
+
+            if (Upgrades.SecondaryUpgrade2)
+            {
+
+                foreach (var obj in BigFirePool)
+                {
+                    Vector3 BigFireballBaseSize = obj.transform.localScale;
+
+                    Vector3 BaseSize = obj.transform.localScale;
+
+
+                    Vector3 NewBigFireballSize = new Vector3(BaseSize.x + SecondaryUpgrade4FireballSizeIncrease, BaseSize.y + SecondaryUpgrade4FireballSizeIncrease, BaseSize.z + SecondaryUpgrade4FireballSizeIncrease);
+
+                    obj.transform.localScale = NewBigFireballSize;
+                }
+            }
+
+
+            if (Upgrades.SecondaryUpgrade3)
+            {
+
+
+                foreach (var obj in SmallFirePool)
+                {
+                    Vector3 SmallFireballBaseSize = obj.transform.localScale;
+
+                    Vector3 BaseSize = obj.transform.localScale;
+
+
+                    Vector3 NewSmallFireballSize = new Vector3((BaseSize.x + SecondaryUpgrade4FireballSizeIncrease) / 2, (BaseSize.y + SecondaryUpgrade4FireballSizeIncrease) / 2, (BaseSize.z + SecondaryUpgrade4FireballSizeIncrease) / 2);
+
+                    obj.transform.localScale = NewSmallFireballSize;
+                }
+
+
+            }
+
+            
+
+
+
+
+        }
+
+
+
 
 
 
@@ -309,11 +454,27 @@ public class AttacksChar1ObjPool : AttackParent
             }
 
 
-            //also do fireball stuff asdasfeewascfeasdasdwdasdqwas
+            foreach (var obj in BigFirePool) {
+
+                obj.GetComponent<Hitbox>().DOTDamage += SecondaryUltimateUpgradeDotIncrease;
+
+
+            }
+
+
+            foreach (var obj in SmallFirePool)
+            {
+
+                obj.GetComponent<Hitbox>().DOTDamage += SecondaryUltimateUpgradeDotIncrease;
+
+
+            }
+
+
 
 
         }
-      
+
 
     }
 
@@ -385,9 +546,29 @@ public class AttacksChar1ObjPool : AttackParent
     public override void SecondaryAttack()
     {
 
-        GameObject FireObj = Instantiate(FirePrefab, FireSpot.position, FireSpot.rotation);
+        //GameObject FireObj = Instantiate(FirePrefab, FireSpot.position, FireSpot.rotation);
+
+
+
+
+        GameObject FireObj = FireBreathPool[FireBreathPoolIndex];
+
+        FireObj.SetActive(true);
+
+
+
+        FireBreathPoolIndex++;
+        if (FireBreathPoolIndex >= FireBreathPool.Count)
+        {
+
+            FireBreathPoolIndex = 0;
+
+        }
+
 
         FireObj.transform.parent = FireSpot;
+        FireObj.transform.position = FireSpot.position;
+        FireObj.transform.rotation = FireSpot.rotation;
 
         Hitbox FireScript = FireObj.GetComponent<Hitbox>();
 
@@ -395,56 +576,65 @@ public class AttacksChar1ObjPool : AttackParent
 
         GameObject BigFireBall = null;
 
+
+
+
         List<GameObject> SmallFireBalls = new List<GameObject>();
 
-
+        
         if (Upgrades.SecondaryUpgrade1)
         {
 
-            FireScript.Damage += SecondaryUpgrade1DamageIncrease;
 
-            BigFireBall = Instantiate(FireballBigPrefab, FireSpot.position, FireSpot.rotation);
+            //BigFireBall = Instantiate(FireballBigPrefab, FireSpot.position, FireSpot.rotation);
+            BigFireBall = BigFirePool[BigFirePoolIndex];
 
-            if (Upgrades.UltimateUpgrade)
+            BigFireBall.SetActive(true);
+            BigFireBall.transform.position = FireSpot.position;
+            BigFireBall.transform.rotation = FireSpot.rotation;
+
+            BigFirePoolIndex++;
+            if (BigFirePoolIndex >= BigFirePool.Count)
             {
 
-                BigFireBall.GetComponent<Hitbox>().DOTDamage += SecondaryUltimateUpgradeDotIncrease;
-
-
+                BigFirePoolIndex = 0;
 
             }
 
-        }
-
-        if (Upgrades.SecondaryUpgrade2)
-        {
-
-            FireScript.Damage += SecondaryUpgrade2DamageIncrease;
-
-            Vector3 BaseSize = FireObj.transform.localScale;
-
-            Vector3 NewSize = new Vector3(BaseSize.x + SecondaryUpgrade2SizeIncrease, BaseSize.y + SecondaryUpgrade2SizeIncrease, BaseSize.z + SecondaryUpgrade2SizeIncrease);
-
-            FireObj.transform.localScale = NewSize;
-
 
         }
+
+        
 
         if (Upgrades.SecondaryUpgrade3)
         {
 
-            FireScript.Damage += SecondaryUpgrade1DamageIncrease;
 
 
 
             for (int i = 0; i < SecondaryUpgrade3FireballCount; i++) {
 
 
-                GameObject SmallFireBall = Instantiate(FireballSmallPrefab, FireSpot.position, FireSpot.rotation);
+               // GameObject SmallFireBall = Instantiate(FireballSmallPrefab, FireSpot.position, FireSpot.rotation);
+
+
+                GameObject SmallFireBall = SmallFirePool[SmallFirePoolIndex];
+
+                SmallFireBall.SetActive(true);
+                SmallFireBall.transform.position = FireSpot.position;
+                SmallFireBall.transform.rotation = FireSpot.rotation;
+
+
+                SmallFirePoolIndex++;
+                if (SmallFirePoolIndex >= SmallFirePool.Count)
+                {
+
+                    SmallFirePoolIndex = 0;
+
+                }
 
                 SmallFireBalls.Add(SmallFireBall);
                 
-                SmallFireBall.transform.localScale *= SecondaryUpgrade3SizeChange;
 
                 FireballScript FBS = SmallFireBall.GetComponent<FireballScript>();
                 FBS.ForwardSpeed = SecondaryUpgrade3FireballSpeed;
@@ -453,14 +643,7 @@ public class AttacksChar1ObjPool : AttackParent
                 Hitbox HB = SmallFireBall.GetComponent <Hitbox>();
                 HB.LifeTime = SecondaryUpgrade3FireballLifeTime;
 
-                if (Upgrades.UltimateUpgrade)
-                {
-
-                    HB.DOTDamage += SecondaryUltimateUpgradeDotIncrease;
-
-
-
-                }
+              
 
             }
 
@@ -498,57 +681,6 @@ public class AttacksChar1ObjPool : AttackParent
         }
 
 
-        if (Upgrades.SecondaryUpgrade4)
-        {
-
-            FireScript.Damage += SecondaryUpgrade4DamageIncrease;
-
-            Vector3 BaseSize = FireObj.transform.localScale;
-
-            Vector3 NewSize = new Vector3(BaseSize.x + SecondaryUpgrade4SizeIncrease, BaseSize.y + SecondaryUpgrade4SizeIncrease, BaseSize.z + SecondaryUpgrade4SizeIncrease);
-
-            FireObj.transform.localScale = NewSize;
-
-            if (Upgrades.SecondaryUpgrade2) {
-
-
-                Vector3 BigFireballBaseSize = BigFireBall.transform.localScale;
-
-                Vector3 NewBigFireballSize = new Vector3(BaseSize.x + SecondaryUpgrade4FireballSizeIncrease, BaseSize.y + SecondaryUpgrade4FireballSizeIncrease, BaseSize.z + SecondaryUpgrade4FireballSizeIncrease);
-
-                BigFireBall.transform.localScale = NewBigFireballSize;
-
-            }
-
-
-            if (Upgrades.SecondaryUpgrade3) {
-
-
-                for (int i = 0; i < SecondaryUpgrade3FireballCount; i++)
-                {
-
-                    Vector3 SmallFireballBaseSize = SmallFireBalls[i].transform.localScale;
-
-                    Vector3 NewSmallFireballSize = new Vector3((BaseSize.x + SecondaryUpgrade4FireballSizeIncrease)/2, (BaseSize.y + SecondaryUpgrade4FireballSizeIncrease) / 2, (BaseSize.z + SecondaryUpgrade4FireballSizeIncrease) / 2);
-
-                    SmallFireBalls[i].transform.localScale = NewSmallFireballSize;
-
-                }
-
-
-
-            }
-
-        }
-
-        if (Upgrades.UltimateUpgrade)
-        {
-
-            FireScript.DOTDamage += SecondaryUltimateUpgradeDotIncrease;
-
-            
-
-        }
 
         StartCoroutine(DownTimeWaiter(SecondaryAttackDownTime));
 
