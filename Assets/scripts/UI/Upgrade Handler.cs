@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -34,8 +35,9 @@ public class UpgradeHandler : MonoBehaviour
 
     public GameObject UpgradePickerMenu;
 
-
+    //want to change hp bar changing to use an observer pattern
     private Image XPBar;
+
 
     private PlayerStatsTracker TT;
 
@@ -43,8 +45,7 @@ public class UpgradeHandler : MonoBehaviour
     {
         UpgradePickerMenu = GameObject.Find("upgrade thing");
         XPBar = GameObject.Find("xp bar").GetComponent<Image>();
-        UpdateXpBar();
-
+        NotifyXPChanged();
 
         TT = PlayerStatsTracker.Instance;
 
@@ -68,7 +69,7 @@ public class UpgradeHandler : MonoBehaviour
         PlayerStuffTracker.XPGained = XPGained;
         PlayerStuffTracker.Level = Level;
 
-        UpdateXpBar();
+        NotifyXPChanged();
     }
 
     public virtual void ChooseUpgrade() { 
@@ -93,20 +94,21 @@ public class UpgradeHandler : MonoBehaviour
     
     }
 
-    public void UpdateXpBar()
+
+
+    public event Action<float, float> OnXPChanged;
+
+    public void NotifyXPChanged()
     {
 
-        if (Level != 0)
+        if (Level >= EXPNeededPerLevel.Count)
         {
-            XPBar.fillAmount = (XPGained - EXPNeededPerLevel[Level - 1]) / (EXPNeededPerLevel[Level] - EXPNeededPerLevel[Level - 1]);
+            return;
         }
 
-        else {
 
-            XPBar.fillAmount = (XPGained / EXPNeededPerLevel[Level] );
 
-        }
-
+        OnXPChanged?.Invoke(XPGained, EXPNeededPerLevel[Level]);
     }
 
 

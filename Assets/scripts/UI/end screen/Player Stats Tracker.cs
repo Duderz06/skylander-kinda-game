@@ -130,7 +130,7 @@ public class PlayerStatsTracker : MonoBehaviour
         UH.ChoseTopPath1 = ChoseTopPath1;
         UH.ChoseTopPath2 = ChoseTopPath2;
 
-        UH.UpdateXpBar();
+        UH.NotifyXPChanged();
 
     }
 

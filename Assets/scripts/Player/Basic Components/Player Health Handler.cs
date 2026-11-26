@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using System;
 
 public class PlayerHealthHandler : MonoBehaviour
 {
@@ -18,7 +19,6 @@ public class PlayerHealthHandler : MonoBehaviour
     public Transform DamageNumberSpot;
     public PlayerStatsTracker TT;
 
-    private Image HPBar;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void Start()
@@ -26,8 +26,7 @@ public class PlayerHealthHandler : MonoBehaviour
         Hp = MaxHp;
         TT = FindAnyObjectByType<PlayerStatsTracker>();
 
-        HPBar = GameObject.Find("hp bar").GetComponent<Image>();
-        UpdateHpBar();
+        NotifyHealthChanged();
 
     }
 
@@ -68,7 +67,7 @@ public class PlayerHealthHandler : MonoBehaviour
 
         }
 
-        UpdateHpBar();
+        NotifyHealthChanged();
     }
 
 
@@ -103,15 +102,16 @@ public class PlayerHealthHandler : MonoBehaviour
         
         }
 
-        UpdateHpBar();
+        NotifyHealthChanged();
     }
 
 
-    public void UpdateHpBar() {
 
-        HPBar.fillAmount = Hp / MaxHp;
-    
-    
+    public event Action<float, float> OnHealthChanged;
+
+    protected void NotifyHealthChanged()
+    {
+        OnHealthChanged?.Invoke(Hp, MaxHp);
     }
 
 }

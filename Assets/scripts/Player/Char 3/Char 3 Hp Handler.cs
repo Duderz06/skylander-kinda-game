@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using System;
 
 public class Char3HpHandler : PlayerHealthHandler
 {
@@ -83,12 +84,9 @@ public class Char3HpHandler : PlayerHealthHandler
 
 
         }
-        UpdateHpBar();
+        NotifyHealthChanged();
 
     }
-
-
-
 
 
 

@@ -660,6 +660,7 @@ GameObject:
   - component: {fileID: 1367278553066377128}
   - component: {fileID: 7756302823250865485}
   - component: {fileID: 7564325913389450671}
+  - component: {fileID: 8746325906826375239}
   m_Layer: 5
   m_Name: xp bar
   m_TagString: Untagged
@@ -724,6 +725,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8746325906826375239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 603044515762376931}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b67047b05f1288f43af91964dc2ce147, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::XPBarOberver
+  UH: {fileID: 0}
 --- !u!1 &674853123255400066
 GameObject:
   m_ObjectHideFlags: 0
@@ -3279,6 +3293,7 @@ GameObject:
   - component: {fileID: 8203569548500486194}
   - component: {fileID: 6476609145237161920}
   - component: {fileID: 5511921232586232397}
+  - component: {fileID: 8246829212157999243}
   m_Layer: 5
   m_Name: hp bar
   m_TagString: Untagged
@@ -3343,6 +3358,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8246829212157999243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4479805390855831472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6237be356d16e5f4da84094668c6ecb0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HPBarOberver
+  PHH: {fileID: 0}
 --- !u!1 &4512798844699111139
 GameObject:
   m_ObjectHideFlags: 0
